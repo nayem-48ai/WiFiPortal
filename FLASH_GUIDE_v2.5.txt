@@ -1,0 +1,32 @@
+=============================================================
+  Tnayem48 WiFi Hotspot & Captive Portal — v2.5.0 Pro Guide
+=============================================================
+Author  : Tarikul Islam (Tnayem48)
+Board   : ESP32-WROOM-32 (4MB Flash, huge_app partition)
+Version : 2.5.0 (Expired Banner + Auto Hostname + Clean Print)
+
+[1] METHOD A — Split 4 Files (MOST RELIABLE for Android OTG):
+    App: ESP32 Loader / ESP Tool | Baud: 115200 | Flash: 4MB, DIO, 80MHz
+      bootloader.bin  ->  0x1000
+      partitions.bin  ->  0x8000
+      boot_app0.bin   ->  0xe000
+      firmware.bin    ->  0x10000
+
+[2] METHOD B — Trimmed Merged BIN (Single File, Fast OTG Flash):
+    File    : Tnayem48WifiHotspot_v2.5_merged_0x0_trimmed.bin (~1.2 MB)
+    Address : ALWAYS 0x0   (NEVER flash merged bin at 0x10000!)
+    No 0xFF padding — flashes fast and preserves LittleFS at 0x310000.
+
+[3] Upgrading from v2.0 – v2.4:
+    - Flash firmware.bin ONLY at 0x10000 to keep all saved LittleFS data.
+
+[4] New v2.5.0 Highlights:
+    - Amber/Red Expired Banner on User Portal (BN & EN) for expired TRIAL,
+      VOUCHER, or REVOKED sessions, persisted across reboots in /sessions.json
+    - Auto Device Name detection: DHCP Option 12 (Hostname) + User-Agent
+      fallback (iPhone / iPad / Android Device / Windows PC / Mac), never
+      overwrites manual rename; shown in Devices, Telegram & CSV Export
+    - Eliminated blank Page 2/2 on A4 Print preview (min-height/padding reset)
+    - Fixed truncated voucher codes (TNX-G...) on mobile screens (stacked card
+      on narrow screens, full crisp code in 3-col horizontal A4 print layout)
+=============================================================
